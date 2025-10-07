@@ -1,0 +1,257 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Princess!</title>
+    <style>
+        /* CSS styles for the page */
+        body {
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(to right top, #ffafbd, #ffc3a0); /* Soft gradient background */
+            color: #4a4a4a;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden; /* Hide hearts that go off-screen */
+            position: relative; /* Needed for absolute positioning of hearts */
+        }
+
+        .container {
+            max-width: 600px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white container */
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            z-index: 10; /* Ensure container is above hearts */
+            position: relative;
+        }
+
+        h1 {
+            color: #ff69b4; /* Pink for a "princess" feel */
+            font-size: 3em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* Simple CSS Cake representation */
+        .cake {
+            width: 150px;
+            height: 150px;
+            background-color: #d2b48c; /* Tan/Cake color */
+            border-radius: 5px 5px 60px 60px; /* Rounded top, flatter bottom */
+            position: relative;
+            margin: 40px auto; /* Center the cake and give it vertical space */
+            box-shadow: 0 5px 0 #b09070, 0 10px 0 #907050;
+            z-index: 5;
+        }
+
+        .icing {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background-color: #ffe4e1; /* Pale pink icing */
+            border-radius: 5px 5px 0 0;
+            z-index: 2;
+            border-bottom: 2px solid #ff69b4;
+        }
+
+        /* A simple single candle */
+        .candle {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 25px;
+            background-color: #ff4500; /* Orange-red candle */
+            border-radius: 2px;
+            z-index: 3;
+        }
+        .flame {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 10px solid #ffcc00; /* Yellow flame */
+            border-radius: 50%;
+            filter: blur(1px);
+        }
+
+        #giftButton {
+            background-color: #ff69b4; /* Pink button */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+            z-index: 10;
+        }
+
+        #giftButton:hover {
+            background-color: #ff85c1;
+            transform: scale(1.05);
+        }
+
+        #giftButton:active {
+            transform: scale(1.0);
+        }
+
+        /* HEART ANIMATION */
+        .heart {
+            position: absolute;
+            background-color: #ff69b4; /* Pink hearts */
+            transform: rotate(-45deg);
+            animation: floatAndBlink 10s infinite ease-in-out;
+            opacity: 0; /* Start invisible */
+            z-index: 1; /* Behind the container */
+        }
+
+        .heart,
+        .heart::before,
+        .heart::after {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            background-color: #ff69b4;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: 10px;
+            top: 0;
+        }
+
+        /* Define the floating and blinking animation */
+        @keyframes floatAndBlink {
+            0% {
+                transform: translate(0, 0) rotate(-45deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+                transform: translate(0, -100px) rotate(-45deg) scale(1);
+            }
+            20% { opacity: 0.4; }
+            30% { opacity: 0.8; }
+            40% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+            70% {
+                opacity: 0;
+                transform: translate(0, -500px) rotate(-45deg) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(0, -600px) rotate(-45deg) scale(0);
+            }
+        }
+
+        /* Individual heart positions and delays for a scattered effect */
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; width: 25px; height: 25px;}
+        .heart:nth-child(1)::before, .heart:nth-child(1)::after { width: 25px; height: 25px; }
+        .heart:nth-child(1)::before { top: -12.5px; } .heart:nth-child(1)::after { left: 12.5px; }
+
+        .heart:nth-child(2) { left: 30%; animation-delay: 2s; width: 18px; height: 18px;}
+        .heart:nth-child(2)::before, .heart:nth-child(2)::after { width: 18px; height: 18px; }
+        .heart:nth-child(2)::before { top: -9px; } .heart:nth-child(2)::after { left: 9px; }
+
+        .heart:nth-child(3) { left: 60%; animation-delay: 4s; width: 22px; height: 22px;}
+        .heart:nth-child(3)::before, .heart:nth-child(3)::after { width: 22px; height: 22px; }
+        .heart:nth-child(3)::before { top: -11px; } .heart:nth-child(3)::after { left: 11px; }
+
+        .heart:nth-child(4) { left: 80%; animation-delay: 1s; width: 15px; height: 15px;}
+        .heart:nth-child(4)::before, .heart:nth-child(4)::after { width: 15px; height: 15px; }
+        .heart:nth-child(4)::before { top: -7.5px; } .heart:nth-child(4)::after { left: 7.5px; }
+
+        .heart:nth-child(5) { left: 20%; animation-delay: 5s; width: 30px; height: 30px;}
+        .heart:nth-child(5)::before, .heart:nth-child(5)::after { width: 30px; height: 30px; }
+        .heart:nth-child(5)::before { top: -15px; } .heart:nth-child(5)::after { left: 15px; }
+
+        .heart:nth-child(6) { left: 45%; animation-delay: 3s; width: 20px; height: 20px;}
+        .heart:nth-child(6)::before, .heart:nth-child(6)::after { width: 20px; height: 20px; }
+        .heart:nth-child(6)::before { top: -10px; } .heart:nth-child(6)::after { left: 10px; }
+
+        /* More hearts for a fuller effect */
+        .heart:nth-child(7) { left: 5%; animation-delay: 7s; width: 17px; height: 17px;}
+        .heart:nth-child(7)::before, .heart:nth-child(7)::after { width: 17px; height: 17px; }
+        .heart:nth-child(7)::before { top: -8.5px; } .heart:nth-child(7)::after { left: 8.5px; }
+
+        .heart:nth-child(8) { left: 70%; animation-delay: 6s; width: 28px; height: 28px;}
+        .heart:nth-child(8)::before, .heart:nth-child(8)::after { width: 28px; height: 28px; }
+        .heart:nth-child(8)::before { top: -14px; } .heart:nth-child(8)::after { left: 14px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Happy Birthday, My Princess!</h1>
+
+        <p>
+            You fill my life with joy and light. Wishing the most amazing and beautiful person a day as special as you are! All my love, always.
+        </p>
+
+        <div class="cake">
+            <div class="icing"></div>
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+        </div>
+
+        <button id="giftButton">
+            Click for Your Gift!
+        </button>
+    </div>
+
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+
+
+    <script>
+        document.getElementById('giftButton').addEventListener('click', function() {
+            // This is the file that will open when the button is clicked!
+            window.location.href = 'gift_surprise.html';
+        });
+    </script>
+
+</body>
+</html>
